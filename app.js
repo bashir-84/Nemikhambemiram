@@ -37,7 +37,7 @@ function updateModeText(){
  primary.href=mode==='pre'?'#early':'#streaming';secondary.href=mode==='pre'?'#visuals':'#officialVideo';
  document.getElementById('songDescription').textContent=t(mode==='pre'?'songDesc':'songDescPost');
  document.getElementById('songPrimaryText').textContent=t(mode==='pre'?'songButton':'songButtonPost');
- document.getElementById('songPrimary').href=mode==='pre'?'tg://resolve?domain=NemikhamBemiram_bot':'#streaming';
+ document.getElementById('songPrimary').href=mode==='pre'?'tg://resolve?domain=TheNightNogolBot':'#streaming';
  document.getElementById('dateValue').textContent=SITE_CONFIG.releaseDate?new Date(SITE_CONFIG.releaseDate).toLocaleDateString(language==='fa'?'fa-IR':'en-GB',{year:'numeric',month:'long',day:'numeric'}):t('tba');
 
 
@@ -121,7 +121,7 @@ function initPortraitSlider(){
     clearTimeout(timer);
     if(!reduced.matches && visible && !document.hidden &&
        !document.querySelector('dialog[open]') && !track.matches(':focus-within')){
-      timer=setTimeout(()=>show(index+1),4000);
+      /* Keep the current photograph in place until the visitor chooses another. */
     }
   }
   function show(next){
@@ -181,7 +181,7 @@ function initMobileExcerpts(){
       const expanded=extra.classList.contains('expanded');
       const fa=document.documentElement.lang==='fa';
       const label=expanded?(fa?'نمایش کمتر':'Show less'):(fa?'خواندن ادامهٔ متن':'Read more');
-      toggle.textContent=expanded?(fa?'بستن':'Less'):'…';
+      toggle.textContent=expanded?(fa?'بستن':'Less'):(fa?'خواندن ادامه متن':'Read more');
       toggle.setAttribute('aria-label',label);
       toggle.title=label;
       toggle.setAttribute('aria-expanded',String(expanded));
