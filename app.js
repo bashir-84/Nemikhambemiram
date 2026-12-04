@@ -259,7 +259,8 @@ initGridParallax();
       button.type = 'button';
       button.textContent = document.documentElement.lang === 'fa' ? 'بارگذاری دوباره تصویر' : 'Reload image';
       button.addEventListener('click', event => { event.stopPropagation(); retry(); schedule(); });
-      img.insertAdjacentElement('afterend', button);
+      const parentButton = img.closest('button');
+      (parentButton || img).insertAdjacentElement('afterend', button);
     };
     const schedule = () => {
       const current = generation;
