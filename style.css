@@ -156,3 +156,17 @@ html[lang="fa"] body,html[lang="fa"] :is(.folio,.caption,.eyebrow,.number,.langS
 html[lang="fa"] :is(h1,h2,h3,h4,h5,h6,.workTitle,.brand){font-family:Alibaba,Tahoma,sans-serif;letter-spacing:normal}
 
 @media(max-width:640px){.reymitFrame{height:950px;width:100vw;max-width:none;margin-inline:calc(50% - 50vw);border-radius:0}}
+
+@media(max-width:640px){
+ .langSwitch button{min-width:44px;min-height:44px;font-size:14px}
+ .nav a,.socialLinks a{display:inline-flex;align-items:center;min-height:44px}
+ .heroInner{text-align:center}.hero .btnRow{justify-content:center}
+ html[lang=fa] #heroHeading,#heroHeading{margin-inline:auto}
+ .caption{font-size:12px}.folio{font-size:12px}
+ .musicDetails p,.work p{font-size:14px}
+ .platformIcon{width:44px;height:44px}
+ .reymitFrame{height:650px}
+ .footer .btn{display:inline-flex}
+ .excerptToggle{font-size:14px}
+ .tashang .works{grid-template-columns:1fr}
+}
