@@ -225,3 +225,57 @@ function initGridParallax(){
   onPreferenceChange();
 }
 initGridParallax();
+
+
+/* Retry images that fail or stall once they are near the viewport. */
+(function () {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      monitor(entry.target);
+    });
+  }, { rootMargin: '600px' });
+
+  function monitor(img) {
+    if (!img.getAttribute('src')) return;
+    let generation = 0;
+    let failed = false;
+    let button;
+    const loaded = () => img.complete && img.naturalWidth > 0;
+    const removeButton = () => { if (button) { button.remove(); button = null; } };
+    const retry = () => {
+      if (loaded()) return;
+      generation++;
+      failed = false;
+      removeButton();
+      const url = new URL(img.currentSrc || img.src, document.baseURI);
+      url.searchParams.set('image_retry', String(Date.now()));
+      img.src = url.href;
+    };
+    const showButton = () => {
+      if (loaded() || button || !img.isConnected) return;
+      button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = document.documentElement.lang === 'fa' ? 'بارگذاری دوباره تصویر' : 'Reload image';
+      button.addEventListener('click', event => { event.stopPropagation(); retry(); schedule(); });
+      img.insertAdjacentElement('afterend', button);
+    };
+    const schedule = () => {
+      const current = generation;
+      setTimeout(() => { if (generation === current && failed && !loaded()) retry(); }, 5000);
+      setTimeout(() => {
+        if (!loaded() && img.isConnected) {
+          retry();
+          setTimeout(showButton, 5000);
+        }
+      }, 20000);
+    };
+    img.addEventListener('load', () => { failed = false; generation++; removeButton(); });
+    img.addEventListener('error', () => { failed = true; });
+    if (img.complete && !img.naturalWidth) failed = true;
+    if (!loaded()) schedule();
+  }
+
+  document.querySelectorAll('img[src]').forEach(img => observer.observe(img));
+})();
