@@ -122,7 +122,7 @@ function initPortraitSlider(){
     clearTimeout(timer);
     if(!reduced.matches && visible && !document.hidden &&
        !document.querySelector('dialog[open]') && !track.matches(':focus-within')){
-      /* Keep the current photograph in place until the visitor chooses another. */
+      timer=setTimeout(()=>show(index+1),4000);
     }
   }
   function show(next){
@@ -130,7 +130,8 @@ function initPortraitSlider(){
     cards.forEach((card,i)=>{
       let slot=(i-index+cards.length)%cards.length;
       if(slot>cards.length/2)slot-=cards.length;
-      card.dataset.slot=String(slot);
+      // The carousel has five visible positions, even with more photos.
+      card.dataset.slot=String(Math.abs(slot)>2?3:slot);
       card.tabIndex=slot===0?0:-1;
     });
     schedule();
