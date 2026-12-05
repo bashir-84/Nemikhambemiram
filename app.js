@@ -84,7 +84,8 @@ function renderSharedLinks(){
  const lookup={support:SITE_CONFIG.supportUrl,...SITE_CONFIG.socials,tashangYoutube:SITE_CONFIG.tashangLinks.youtube,tashangSoundcloud:SITE_CONFIG.tashangLinks.soundcloud,tashangInstagram:SITE_CONFIG.tashangLinks.instagram};
  $$('[data-link]').forEach(el=>setLink(el,lookup[el.dataset.link]));
 }
-const galleryKeys=['portrait_bw','portrait_color','portrait_sitting','portrait_bw2','portrait_dark','portrait_sea','cover','tasHeader','tas1','tas2','tas3','tas4','tas5'];let currentPhoto=0;
+const galleryKeys=['portrait_sitting','portrait_bw2','portrait_sea','gallery_new_1','gallery_new_2','gallery_new_3','gallery_new_4','cover','tasHeader','tas1','tas2','tas3','tas4','tas5'];let currentPhoto=0;
+Object.assign(FALLBACK, {gallery_new_1:'assets/gallery-new-1.webp',gallery_new_2:'assets/gallery-new-2.webp',gallery_new_3:'assets/gallery-new-3.webp',gallery_new_4:'assets/gallery-new-4.webp'});
 function openPhoto(key){currentPhoto=Math.max(0,galleryKeys.indexOf(key));updatePhoto();document.getElementById('photoDialog').showModal()}
 function updatePhoto(){const key=galleryKeys[currentPhoto],img=document.getElementById('lightboxPhoto');img.src=FALLBACK[key];img.alt=document.querySelector('[data-gallery="'+key+'"] img')?.alt||key}
 function navPhoto(delta){currentPhoto=(currentPhoto+delta+galleryKeys.length)%galleryKeys.length;updatePhoto()}
