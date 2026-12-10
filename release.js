@@ -1,6 +1,6 @@
 const SITE_CONFIG = {
   "releaseMode": "pre",
-  "releaseDate": null,
+  "releaseDate": "2026-12-17T20:00:00+03:30",
   "previewControls": false,
   "telegramPreorderUrl": "https://t.me/NemikhamBemiram_bot",
   "earlyCountdownEnd": "2026-12-17T20:00:00+03:30",
