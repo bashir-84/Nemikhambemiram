@@ -105,6 +105,7 @@ init();
 for (const track of document.querySelectorAll('.visualGrid')) {
     for (const key of ['portrait_dark','portrait_sea','portrait_bw']) {
       const source=document.querySelector('.photoGrid [data-gallery="'+key+'"]');
+      if(!source)continue;
       const figure=document.createElement('figure');
       const button=source.cloneNode(true);
       button.addEventListener('click',()=>openPhoto(key));
