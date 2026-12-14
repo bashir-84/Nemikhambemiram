@@ -9,6 +9,57 @@
 <meta name="description" content="Nogol Zakerian — Nemikham Bemiram. New single, early access, music, visuals and audiovisual works.">
 <title>Nogol Zakerian · Nemikham Bemiram</title>
 <link rel="stylesheet" href="style.css">
+<style>
+@media (max-width: 800px) {
+  .header .brand, .menuToggle, .telegramBotId, .socialLinks a, .nav a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .header .brand, .telegramBotId, .socialLinks a, .nav a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .menuToggle { line-height: 1.2; }
+  .header { gap: 6px; }
+  .langSwitch button { min-width: 44px; min-height: 44px; font-size: 14px; }
+  .nav.open { max-height: calc(100dvh - 76px); overflow-y: auto; }
+  .note, .small, .footnote, .telegramBotId, .work p, .musicDetails p,
+  .sale .earlyCountdown span { font-size: .875rem; }
+  .musicDetails p, .work p { line-height: 1.6; }
+  .platformIcon { width: 44px; height: 44px; }
+  .lightboxControls, .dialogTop { flex-wrap: wrap; gap: 8px; }
+  .dialogTop h2 { font-size: 1.35rem; }
+  #visuals #projectPhotoDialog { width: fit-content; max-width: 94vw; padding: 10px; }
+  #visuals #projectPhotoDialog img { max-width: 85vw; max-height: 70dvh; margin: auto; }
+  #projectPhotoDialog form { text-align: end; }
+  #projectPhotoDialog button { background: transparent; border: 0; min-width: 44px; min-height: 44px; font-size: 24px; }
+}
+@media (max-width: 640px) {
+  :root { --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+  .reymitFrame { width: 100%; margin-inline: 0; border-radius: 10px; }
+  .header .brand { font-size: clamp(16px, 4.8vw, 20px); line-height: 1.2; }
+  .folio, .caption { align-items: center; gap: 6px; letter-spacing: .025em; line-height: 1.45; }
+  .folio span:nth-child(2), .caption span:nth-child(2) { text-align: center; }
+  .caption span:first-child, .folio span:last-child { flex-shrink: 0; }
+  .heroMedia { width: min(62vw, 210px); }
+  .heroInner, .songFlex > *, .salePanel > *, .about > * { min-width: 0; }
+  .hero .btnRow { gap: 8px; }
+  .hero .btn { gap: 6px; padding-inline: 10px; }
+  .sale .earlyCountdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .sale .earlyCountdown > div { min-width: 0; padding-inline: 2px; }
+  .musicPanel { margin-inline: 0; padding-inline: 14px; }
+  .musicRow { grid-template-columns: 58px minmax(0, 1fr); gap: 8px 12px; }
+  .musicCover { width: 58px; height: 58px; align-self: start; }
+  .musicPlatforms { grid-column: 2; justify-content: flex-start; }
+  .tashang .intro .photoButton, .songFlex .cover { max-width: min(76vw, 290px); margin-inline: auto; }
+  .tashang .works { gap: 24px; }
+  .tashang .work { display: grid; grid-template-columns: minmax(88px, 32%) 1fr; gap: 4px 14px; align-content: start; }
+  .tashang .work .photoButton { grid-row: 1 / span 2; align-self: start; }
+  .tashang .work .number, .tashang .work p { margin: 0; }
+  .footer .socialLinks { gap: 4px 12px; }
+}
+</style>
 </head>
 <body data-mode="pre">
 <a class="skip" href="#main">Skip to content</a>
