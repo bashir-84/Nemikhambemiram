@@ -26,18 +26,17 @@
   .note, .small, .footnote, .telegramBotId, .work p, .musicDetails p,
   .sale .earlyCountdown span { font-size: .875rem; }
   .musicDetails p, .work p { line-height: 1.6; }
-  .platformIcon { width: 44px; height: 44px; }
+  .header .langSwitch { height: 44px; padding: 2px; }
+  .header .langSwitch button { min-width: 36px; min-height: 0; padding: 0 5px; font-size: 12px; }
+  .musicPanel .platformIcon { width: 37px; height: 37px; }
+  .musicPanel .platformIcon svg { width: 19px; height: 19px; }
   .lightboxControls, .dialogTop { flex-wrap: wrap; gap: 8px; }
   .dialogTop h2 { font-size: 1.35rem; }
-  #visuals #projectPhotoDialog { width: fit-content; max-width: 94vw; padding: 10px; }
-  #visuals #projectPhotoDialog img { max-width: 85vw; max-height: 70dvh; margin: auto; }
-  #projectPhotoDialog form { text-align: end; }
-  #projectPhotoDialog button { background: transparent; border: 0; min-width: 44px; min-height: 44px; font-size: 24px; }
 }
 @media (max-width: 640px) {
   :root { --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); }
   .footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
-  .reymitFrame { width: 100%; margin-inline: 0; border-radius: 10px; }
+  .reymitFrame { width: calc(100% + var(--pad) + var(--pad)); margin-inline: calc(-1 * var(--pad)); border-radius: 0; }
   .header .brand { font-size: clamp(16px, 4.8vw, 20px); line-height: 1.2; }
   .folio, .caption { align-items: center; gap: 6px; letter-spacing: .025em; line-height: 1.45; }
   .folio span:nth-child(2), .caption span:nth-child(2) { text-align: center; }
@@ -143,9 +142,13 @@
   margin-top: 24px;
   padding-bottom: 8px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  --project-photo-height: clamp(145px, 18vw, 190px);
+  scroll-snap-type: x proximity;
+  scrollbar-color: #62645f #e3dfd5;
+  --project-photo-height: clamp(250px, 31vw, 400px);
 }
+#projectPhotoControls { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+#projectPhotoControls button { min-width: 44px; padding: 0; font-size: 20px; }
+html[dir="rtl"] #projectPhotoControls button { transform: scaleX(-1); }
 #projectPhotos a {
   flex: none;
   scroll-snap-align: start;
@@ -155,41 +158,33 @@
   height: var(--project-photo-height);
 }
 @media (max-width: 640px) {
-  #projectPhotos { --project-photo-height: 160px; }
+  #projectPhotos {
+    --project-photo-height: min(68vw, 310px);
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+    scroll-padding-inline: var(--pad);
+  }
 }
-#projectPhotoDialog img { width: auto; max-width: 85vw; max-height: 80vh; object-fit: contain; }
-#projectPhotoDialog::backdrop { background: rgb(0 0 0 / 75%); }
 </style>
 <div id="projectPhotos" tabindex="0" aria-labelledby="visualsHeading">
-  <a href="assets/behind-the-project/01.jpg"><img src="assets/behind-the-project/01.jpg" width="540" height="960" loading="lazy" alt="Nogol outdoors"></a>
-  <a href="assets/behind-the-project/02.jpg"><img src="assets/behind-the-project/02.jpg" width="923" height="700" loading="lazy" alt="Behind the scenes on the green-screen set"></a>
-  <a href="assets/behind-the-project/03.jpg"><img src="assets/behind-the-project/03.jpg" width="540" height="960" loading="lazy" alt="Flute recording"></a>
-  <a href="assets/behind-the-project/04.jpg"><img src="assets/behind-the-project/04.jpg" width="540" height="960" loading="lazy" alt="Clarinet recording"></a>
-  <a href="assets/behind-the-project/05.jpg"><img src="assets/behind-the-project/05.jpg" width="540" height="960" loading="lazy" alt="Recording studio control room"></a>
-  <a href="assets/behind-the-project/06.jpg"><img src="assets/behind-the-project/06.jpg" width="540" height="960" loading="lazy" alt="Bass recording"></a>
-  <a href="assets/behind-the-project/07.jpg"><img src="assets/behind-the-project/07.jpg" width="540" height="960" loading="lazy" alt="Nogol on the green-screen set"></a>
-  <a href="assets/behind-the-project/08.jpg"><img src="assets/behind-the-project/08.jpg" width="769" height="960" loading="lazy" alt="Camera setup on the green-screen set"></a>
-  <a href="assets/behind-the-project/09.jpg"><img src="assets/behind-the-project/09.jpg" width="540" height="960" loading="lazy" alt="Portrait of Nogol outdoors"></a>
+  <a href="assets/behind-the-project/01.jpg" data-gallery="project-01"><img src="assets/behind-the-project/01.jpg" width="540" height="960" loading="lazy" alt="Nogol outdoors"></a>
+  <a href="assets/behind-the-project/02.jpg" data-gallery="project-02"><img src="assets/behind-the-project/02.jpg" width="923" height="700" loading="lazy" alt="Behind the scenes on the green-screen set"></a>
+  <a href="assets/behind-the-project/03.jpg" data-gallery="project-03"><img src="assets/behind-the-project/03.jpg" width="540" height="960" loading="lazy" alt="Flute recording"></a>
+  <a href="assets/behind-the-project/04.jpg" data-gallery="project-04"><img src="assets/behind-the-project/04.jpg" width="540" height="960" loading="lazy" alt="Clarinet recording"></a>
+  <a href="assets/behind-the-project/05.jpg" data-gallery="project-05"><img src="assets/behind-the-project/05.jpg" width="540" height="960" loading="lazy" alt="Recording studio control room"></a>
+  <a href="assets/behind-the-project/06.jpg" data-gallery="project-06"><img src="assets/behind-the-project/06.jpg" width="540" height="960" loading="lazy" alt="Bass recording"></a>
+  <a href="assets/behind-the-project/07.jpg" data-gallery="project-07"><img src="assets/behind-the-project/07.jpg" width="540" height="960" loading="lazy" alt="Nogol on the green-screen set"></a>
+  <a href="assets/behind-the-project/08.jpg" data-gallery="project-08"><img src="assets/behind-the-project/08.jpg" width="769" height="960" loading="lazy" alt="Camera setup on the green-screen set"></a>
+  <a href="assets/behind-the-project/09.jpg" data-gallery="project-09"><img src="assets/behind-the-project/09.jpg" width="540" height="960" loading="lazy" alt="Portrait of Nogol outdoors"></a>
 </div>
-<dialog id="projectPhotoDialog" aria-labelledby="visualsHeading">
-  <form method="dialog"><button type="submit" aria-label="Close">×</button></form>
-  <img alt="">
-</dialog>
+<div id="projectPhotoControls">
+  <button class="btn" type="button" data-step="-1" aria-label="Previous project photo" aria-controls="projectPhotos">←</button>
+  <button class="btn" type="button" data-step="1" aria-label="Next project photo" aria-controls="projectPhotos">→</button>
+</div>
 <script>
 (() => {
   const track = document.getElementById('projectPhotos');
-  const dialog = document.getElementById('projectPhotoDialog');
-  const fullPhoto = dialog.querySelector('img');
-  track.addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    dialog.querySelector('button').setAttribute('aria-label',
-      document.documentElement.lang === 'fa' ? 'بستن' : 'Close');
-    fullPhoto.src = link.href;
-    fullPhoto.alt = link.querySelector('img').alt;
-    dialog.showModal();
-  });
+  const controls = document.getElementById('projectPhotoControls');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let pauseUntil = 0;
@@ -204,9 +199,33 @@
   track.addEventListener('pointerup', pause, {passive: true});
   track.addEventListener('wheel', pause, {passive: true});
 
+  for (const button of controls.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      pause();
+      const rtl = getComputedStyle(track).direction === 'rtl';
+      track.scrollBy({
+        left: track.clientWidth * 0.65 * Number(button.dataset.step) * (rtl ? -1 : 1),
+        behavior: reducedMotion.matches ? 'instant' : 'smooth'
+      });
+    });
+  }
+
+  const localizeControls = () => {
+    const labels = document.documentElement.lang === 'fa'
+      ? ['عکس قبلی پروژه', 'عکس بعدی پروژه']
+      : ['Previous project photo', 'Next project photo'];
+    [...controls.querySelectorAll('button')].forEach((button, index) => {
+      button.setAttribute('aria-label', labels[index]);
+    });
+  };
+  new MutationObserver(localizeControls).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['lang']
+  });
+  localizeControls();
+
   setInterval(() => {
     if (!visible || document.hidden || reducedMotion.matches ||
-        track.matches(':hover, :focus-within') || Date.now() < pauseUntil ||
+        track.matches(':hover, :focus-within') || controls.matches(':hover, :focus-within') || Date.now() < pauseUntil ||
         document.querySelector('dialog[open]')) return;
 
     const rtl = getComputedStyle(track).direction === 'rtl';
@@ -225,7 +244,7 @@
     if (direction < 0) offsets.reverse();
     const next = offsets.find(offset => offset * sign * direction > 3);
     if (next !== undefined) track.scrollBy({left: next, behavior: 'smooth'});
-  }, 3000);
+  }, 4500);
 })();
 </script>
 <p class="note" data-i18n="teasers">Upcoming videos and teasers will appear here after they are published.</p>
@@ -329,6 +348,6 @@
 </div></dialog>
 <script src="release.js?v=20261217-2000-date"></script>
 <script src="copy.js"></script>
-<script src="app.js?v=gallery-fix-20261210"></script>
+<script src="app.js?v=project-viewer"></script>
 </body>
 </html>

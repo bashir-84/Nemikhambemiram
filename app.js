@@ -85,15 +85,27 @@ function renderSharedLinks(){
  $$('[data-link]').forEach(el=>setLink(el,lookup[el.dataset.link]));
 }
 const galleryKeys=['portrait_sitting','portrait_bw2','portrait_sea','gallery_new_1','gallery_new_2','gallery_new_3','gallery_new_4','cover','tasHeader','tas1','tas2','tas3','tas4','tas5'];let currentPhoto=0;
+const projectPhotos = [...document.querySelectorAll('#projectPhotos [data-gallery]')];
+const projectKeys = projectPhotos.map(link => link.dataset.gallery);
+for (const link of projectPhotos) {
+  FALLBACK[link.dataset.gallery] = link.getAttribute('href');
+}
+let activeGallery = galleryKeys;
 Object.assign(FALLBACK, {gallery_new_1:'assets/gallery-new-1.webp',gallery_new_2:'assets/gallery-new-2.webp',gallery_new_3:'assets/gallery-new-3.webp',gallery_new_4:'assets/gallery-new-4.webp'});
-function openPhoto(key){currentPhoto=Math.max(0,galleryKeys.indexOf(key));updatePhoto();document.getElementById('photoDialog').showModal()}
-function updatePhoto(){const key=galleryKeys[currentPhoto],img=document.getElementById('lightboxPhoto');img.src=FALLBACK[key];img.alt=document.querySelector('[data-gallery="'+key+'"] img')?.alt||key}
-function navPhoto(delta){currentPhoto=(currentPhoto+delta+galleryKeys.length)%galleryKeys.length;updatePhoto()}
+function openPhoto(key){activeGallery=projectKeys.includes(key)?projectKeys:galleryKeys;currentPhoto=Math.max(0,activeGallery.indexOf(key));updatePhoto();document.getElementById('photoDialog').showModal()}
+function updatePhoto(){const key=activeGallery[currentPhoto],img=document.getElementById('lightboxPhoto');img.src=FALLBACK[key];img.alt=document.querySelector('[data-gallery="'+key+'"] img')?.alt||key}
+function navPhoto(delta){currentPhoto=(currentPhoto+delta+activeGallery.length)%activeGallery.length;updatePhoto()}
 function init(){renderSharedLinks();applyLang(language);
  $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
  document.getElementById('openStatement').addEventListener('click',()=>document.getElementById('statementDialog').showModal());
  $$('[data-dialog-close]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.dialogClose).close()));
- $$('[data-gallery]').forEach(btn=>btn.addEventListener('click',()=>openPhoto(btn.dataset.gallery)));
+ $('[data-gallery]').forEach(control => control.addEventListener('click', event => {
+   if (control.tagName === 'A') {
+     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+     event.preventDefault();
+   }
+   openPhoto(control.dataset.gallery);
+ }));
  document.getElementById('previousPhoto').addEventListener('click',()=>navPhoto(-1));document.getElementById('nextPhoto').addEventListener('click',()=>navPhoto(1));
  [document.getElementById('statementDialog'),document.getElementById('photoDialog')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
  document.getElementById('photoDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')navPhoto(-1);if(e.key==='ArrowRight')navPhoto(1)});
