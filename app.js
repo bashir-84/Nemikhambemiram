@@ -99,7 +99,7 @@ function init(){renderSharedLinks();applyLang(language);
  $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
  document.getElementById('openStatement').addEventListener('click',()=>document.getElementById('statementDialog').showModal());
  $$('[data-dialog-close]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.dialogClose).close()));
- $('[data-gallery]').forEach(control => control.addEventListener('click', event => {
+ $$('[data-gallery]').forEach(control => control.addEventListener('click', event => {
    if (control.tagName === 'A') {
      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
      event.preventDefault();
