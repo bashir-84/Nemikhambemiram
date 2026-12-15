@@ -136,12 +136,14 @@
 <section class="block visual" id="visuals"><div class="blockHeading"><h2 id="visualsHeading" data-i18n="visualTitle">Behind the Project</h2></div>
 <p data-i18n="visualIntro" class="muted">Original artwork and selected photography from the world surrounding Nemikham Bemiram. New teasers and behind-the-scenes videos will appear here as they are released.</p>
 <style>
+#visuals { padding-inline: 0; }
+#visuals > :is(.blockHeading, p, #projectPhotoControls, .linkRow) { padding-inline: var(--pad); }
 #projectPhotos {
   --height: clamp(380px, 48vw, 610px);
   --gutter: clamp(5px, .65vw, 10px);
   display: flex;
   direction: ltr;
-  margin: 26px calc(-1 * var(--pad)) 0;
+  margin: 26px 0 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
