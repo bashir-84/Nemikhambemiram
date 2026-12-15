@@ -134,7 +134,7 @@ function initPortraitSlider(){
     clearTimeout(timer);
     if(!reduced.matches && visible && !document.hidden &&
        !document.querySelector('dialog[open]') && !track.matches(':focus-within')){
-      timer=setTimeout(()=>show(index+1),4000);
+      timer=setTimeout(()=>show(index+1),3300);
     }
   }
   function show(next){

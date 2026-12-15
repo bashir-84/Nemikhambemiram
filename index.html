@@ -148,6 +148,7 @@
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   overflow-anchor: none;
+  scroll-behavior: auto;
 }
 #projectPhotos::-webkit-scrollbar { display: none; }
 #projectPhotos .roll, #projectPhotos .column {
@@ -261,11 +262,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let holding = false;
   let pausedUntil = 0;
   let previous = 0;
-  const pause = () => { pausedUntil = performance.now() + 3500; };
+  let frame = 0;
+  const pause = () => { pausedUntil = performance.now() + 1400; };
   strip.addEventListener('pointerdown', () => { holding = true; pause(); });
-  const release = () => { if (holding) { holding = false; pause(); } };
+  const release = () => {
+    if (!holding) return;
+    holding = false;
+    pause();
+  };
+  strip.addEventListener('dragstart', event => event.preventDefault());
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
   strip.addEventListener('wheel', pause, {passive: true});
   strip.addEventListener('keydown', pause);
   for (const button of controls.querySelectorAll('button')) {
@@ -293,18 +301,24 @@ document.addEventListener('DOMContentLoaded', () => {
         position = origin + (position - origin) % period;
         strip.scrollLeft = position;
       }
-      if (now > pausedUntil && !reduced.matches && !strip.matches(':has(:focus-visible)') &&
-          !document.querySelector('dialog[open]')) {
+      if (now > pausedUntil && !reduced.matches && !document.querySelector('dialog[open]')) {
         position += elapsed * .038;
         strip.scrollLeft = position;
       }
       lastScroll = strip.scrollLeft;
     }
-    requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
   }
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !visible) requestAnimationFrame(animate);
+    if (visible === entry.isIntersecting) return;
     visible = entry.isIntersecting;
+    cancelAnimationFrame(frame);
+    if (visible) {
+      previous = performance.now();
+      frame = requestAnimationFrame(animate);
+    } else {
+      release();
+    }
   }).observe(strip);
 });
 </script>
@@ -409,6 +423,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </div></dialog>
 <script src="release.js?v=20261217-2000-date"></script>
 <script src="copy.js"></script>
-<script src="app.js?v=unified-gallery"></script>
+<script src="app.js?v=gallery-motion"></script>
 </body>
 </html>
