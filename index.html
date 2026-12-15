@@ -137,33 +137,32 @@
 <p data-i18n="visualIntro" class="muted">Original artwork and selected photography from the world surrounding Nemikham Bemiram. New teasers and behind-the-scenes videos will appear here as they are released.</p>
 <style>
 #projectPhotos {
+  --height: clamp(380px, 48vw, 610px);
+  --gutter: clamp(5px, .65vw, 10px);
   display: flex;
-  gap: 14px;
-  margin-top: 24px;
-  padding-bottom: 8px;
+  direction: ltr;
+  margin: 26px calc(-1 * var(--pad)) 0;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-color: #62645f #e3dfd5;
-  --project-photo-height: clamp(250px, 31vw, 400px);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  overflow-anchor: none;
 }
-#projectPhotoControls { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
-#projectPhotoControls button { min-width: 44px; padding: 0; font-size: 20px; }
-html[dir="rtl"] #projectPhotoControls button { transform: scaleX(-1); }
-#projectPhotos a {
+#projectPhotos::-webkit-scrollbar { display: none; }
+#projectPhotos .roll, #projectPhotos .column {
+  display: flex;
   flex: none;
-  scroll-snap-align: start;
+  gap: var(--gutter);
+  height: var(--height);
 }
-#projectPhotos img {
-  width: auto;
-  height: var(--project-photo-height);
-}
+#projectPhotos .roll { padding-right: var(--gutter); }
+#projectPhotos .column { flex-direction: column; width: calc(var(--height) * var(--ratio)); }
+#projectPhotos a { display: block; min-height: 0; flex: 1; }
+#projectPhotos a:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+#projectPhotos img { height: 100%; width: 100%; object-fit: cover; object-position: center 45%; }
+#projectPhotoControls { display: flex; direction: ltr; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+#projectPhotoControls button { min-width: 44px; padding: 0; font-size: 20px; }
 @media (max-width: 640px) {
-  #projectPhotos {
-    --project-photo-height: min(68vw, 310px);
-    margin-inline: calc(-1 * var(--pad));
-    padding-inline: var(--pad);
-    scroll-padding-inline: var(--pad);
-  }
+  #projectPhotos { --height: clamp(330px, 94vw, 460px); }
 }
 </style>
 <div id="projectPhotos" tabindex="0" aria-labelledby="visualsHeading">
@@ -186,70 +185,124 @@ html[dir="rtl"] #projectPhotoControls button { transform: scaleX(-1); }
   <button class="btn" type="button" data-step="1" aria-label="Next project photo" aria-controls="projectPhotos">→</button>
 </div>
 <script>
-(() => {
-  const track = document.getElementById('projectPhotos');
+document.addEventListener('DOMContentLoaded', () => {
+  const strip = document.getElementById('projectPhotos');
   const controls = document.getElementById('projectPhotoControls');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const photos = [...strip.querySelectorAll('a')];
+  if (!photos.length) return;
+
+  // Column width relative to the strip height, followed by the top photo's share.
+  const pattern = [[.59, 1], [.52, .42], [.62, 1], [.37, .55],
+                   [.46, .44], [.67, 1], [.39, .6], [.43, .48]];
+  const roll = document.createElement('div');
+  roll.className = 'roll';
+  let index = 0;
+  while (index < photos.length) {
+    const [width, share] = pattern[roll.children.length % pattern.length];
+    const column = document.createElement('div');
+    column.className = 'column';
+    column.style.setProperty('--ratio', width);
+    const top = photos[index++];
+    column.append(top);
+    if (share < 1 && index < photos.length) {
+      top.style.flexGrow = share;
+      const bottom = photos[index++];
+      bottom.style.flexGrow = 1 - share;
+      column.append(bottom);
+    }
+    roll.append(column);
+  }
+  strip.append(roll);
+  function copyRoll() {
+    const copy = roll.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach((link, i) => {
+      link.tabIndex = -1;
+      link.removeAttribute('data-gallery');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        photos[i].click();
+      });
+    });
+    return copy;
+  }
+
+  let period = 0;
+  let position = 0;
+  let origin = 0;
+  let lastScroll = 0;
+  function layout() {
+    const width = roll.getBoundingClientRect().width;
+    if (!width || !strip.clientWidth) return;
+    const fraction = period ? (position - origin) / period : .055;
+    period = width;
+    const copies = Math.ceil(strip.clientWidth / width) + 1;
+    while (strip.children.length < 2 * copies + 1) {
+      strip.prepend(copyRoll());
+      strip.append(copyRoll());
+    }
+    origin = Math.floor(strip.children.length / 2) * width;
+    position = origin + fraction * period;
+    strip.scrollLeft = position;
+    lastScroll = strip.scrollLeft;
+  }
+  layout();
+  const resize = new ResizeObserver(layout);
+  resize.observe(strip);
+  resize.observe(roll);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
-  let pauseUntil = 0;
-  let direction = 1;
-
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-  }).observe(track);
-
-  const pause = () => { pauseUntil = Date.now() + 5000; };
-  track.addEventListener('pointerdown', pause, {passive: true});
-  track.addEventListener('pointerup', pause, {passive: true});
-  track.addEventListener('wheel', pause, {passive: true});
-
+  let holding = false;
+  let pausedUntil = 0;
+  let previous = 0;
+  const pause = () => { pausedUntil = performance.now() + 3500; };
+  strip.addEventListener('pointerdown', () => { holding = true; pause(); });
+  const release = () => { if (holding) { holding = false; pause(); } };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  strip.addEventListener('wheel', pause, {passive: true});
+  strip.addEventListener('keydown', pause);
   for (const button of controls.querySelectorAll('button')) {
     button.addEventListener('click', () => {
       pause();
-      const rtl = getComputedStyle(track).direction === 'rtl';
-      track.scrollBy({
-        left: track.clientWidth * 0.65 * Number(button.dataset.step) * (rtl ? -1 : 1),
-        behavior: reducedMotion.matches ? 'instant' : 'smooth'
-      });
+      strip.scrollBy({left: Number(button.dataset.step) * strip.clientWidth * .65,
+        behavior: reduced.matches ? 'instant' : 'smooth'});
     });
   }
+  function labels() {
+    const names = document.documentElement.lang === 'fa'
+      ? ['حرکت به چپ', 'حرکت به راست'] : ['Scroll left', 'Scroll right'];
+    [...controls.children].forEach((button, i) => button.setAttribute('aria-label', names[i]));
+  }
+  labels();
+  new MutationObserver(labels).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
 
-  const localizeControls = () => {
-    const labels = document.documentElement.lang === 'fa'
-      ? ['عکس قبلی پروژه', 'عکس بعدی پروژه']
-      : ['Previous project photo', 'Next project photo'];
-    [...controls.querySelectorAll('button')].forEach((button, index) => {
-      button.setAttribute('aria-label', labels[index]);
-    });
-  };
-  new MutationObserver(localizeControls).observe(document.documentElement, {
-    attributes: true, attributeFilter: ['lang']
-  });
-  localizeControls();
-
-  setInterval(() => {
-    if (!visible || document.hidden || reducedMotion.matches ||
-        track.matches(':hover, :focus-within') || controls.matches(':hover, :focus-within') || Date.now() < pauseUntil ||
-        document.querySelector('dialog[open]')) return;
-
-    const rtl = getComputedStyle(track).direction === 'rtl';
-    const sign = rtl ? -1 : 1;
-    const viewport = track.getBoundingClientRect();
-    const start = rtl ? viewport.right : viewport.left;
-    const remaining = track.scrollWidth - track.clientWidth - Math.abs(track.scrollLeft);
-
-    if (remaining <= 2) direction = -1;
-    else if (Math.abs(track.scrollLeft) <= 2) direction = 1;
-
-    const offsets = [...track.children].map(card => {
-      const bounds = card.getBoundingClientRect();
-      return (rtl ? bounds.right : bounds.left) - start;
-    });
-    if (direction < 0) offsets.reverse();
-    const next = offsets.find(offset => offset * sign * direction > 3);
-    if (next !== undefined) track.scrollBy({left: next, behavior: 'smooth'});
-  }, 4500);
-})();
+  function animate(now) {
+    if (!visible) return;
+    const elapsed = Math.min(50, now - previous);
+    previous = now;
+    if (period && !holding) {
+      if (strip.scrollLeft !== lastScroll) position = strip.scrollLeft;
+      if (position >= origin + period || position < origin - period) {
+        position = origin + (position - origin) % period;
+        strip.scrollLeft = position;
+      }
+      if (now > pausedUntil && !reduced.matches && !strip.matches(':has(:focus-visible)') &&
+          !document.querySelector('dialog[open]')) {
+        position += elapsed * .038;
+        strip.scrollLeft = position;
+      }
+      lastScroll = strip.scrollLeft;
+    }
+    requestAnimationFrame(animate);
+  }
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !visible) requestAnimationFrame(animate);
+    visible = entry.isIntersecting;
+  }).observe(strip);
+});
 </script>
 <p class="note" data-i18n="teasers">Upcoming videos and teasers will appear here after they are published.</p>
 <div class="linkRow" id="teaserLinks"></div></section>
