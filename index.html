@@ -14,10 +14,10 @@
 .releaseLayout { display: grid; direction: ltr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 76px); align-items: center; }
 [dir="rtl"] .releasePlatforms { direction: rtl; }
 .releasePanel .eyebrow { color: #fff; }
-.releaseLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; direction: ltr; }
-.releaseLinks a { display: grid; place-items: center; padding: 12px; min-height: 64px; border-radius: 10px; background: #fff; color: #111; }
+.releaseLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 272px; gap: 8px; direction: ltr; }
+.releaseLinks a { display: grid; place-items: center; padding: 8px 10px; min-height: 46px; border-radius: 8px; background: #fff; color: #111; }
 .releaseLinks a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.releaseLinks img { display: block; width: min(100%, 145px); height: 36px; object-fit: contain; }
+.releaseLinks img { display: block; width: min(100%, 104px); height: 25px; object-fit: contain; }
 .releaseCredits { text-align: left; }
 .releaseCredits ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
 @media (max-width: 700px) { .releaseLayout { grid-template-columns: minmax(0, 1fr); } }
