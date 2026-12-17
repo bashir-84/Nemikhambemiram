@@ -6,10 +6,22 @@
 <meta name="theme-color" content="#09101c">
 <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-record-20261210.png">
 <link rel="apple-touch-icon" href="assets/favicon-record-20261210.png">
-<meta name="description" content="Nogol Zakerian — Nemikham Bemiram. New single, early access, music, visuals and audiovisual works.">
+<meta name="description" content="Nogol Zakerian — Nemikham Bemiram. New single, official release, music, visuals and audiovisual works.">
 <title>Nogol Zakerian · Nemikham Bemiram</title>
 <link rel="stylesheet" href="style.css">
 <style>
+#streaming.releasePanel { background: #193bb5; color: #fff; padding-block: clamp(32px, 6vw, 72px); }
+.releaseLayout { display: grid; direction: ltr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 76px); align-items: center; }
+[dir="rtl"] .releasePlatforms { direction: rtl; }
+.releasePanel .eyebrow { color: #fff; }
+.releaseLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; direction: ltr; }
+.releaseLinks a { display: grid; place-items: center; padding: 12px; min-height: 64px; border-radius: 10px; background: #fff; color: #111; }
+.releaseLinks a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.releaseLinks img { display: block; width: min(100%, 145px); height: 36px; object-fit: contain; }
+.releaseCredits { text-align: left; }
+.releaseCredits ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+@media (max-width: 700px) { .releaseLayout { grid-template-columns: minmax(0, 1fr); } }
+
 @media (max-width: 800px) {
   .header .brand, .menuToggle, .telegramBotId, .socialLinks a, .nav a {
     min-height: 44px;
@@ -83,24 +95,36 @@
 <div class="sub" data-i18n="heroSub">A New Single by Nogol Zakerian</div>
 <p id="heroDescription"></p>
 <div class="btnRow">
-<a id="heroPrimary" class="btn primary" href="#early"><span data-i18n="heroPrimary">Early access details</span> <span>↗</span></a><a id="heroSecondary" href="#visuals" class="btn"><span data-i18n="heroSecondary">Explore the Visuals</span> <span>↓</span></a>
+<a id="heroPrimary" class="btn primary" href="#streaming"><span data-i18n="heroPrimaryPost">Listen Now</span> <span>↗</span></a><a id="heroSecondary" href="#visuals" class="btn"><span data-i18n="heroSecondary">Explore the Visuals</span> <span>↓</span></a>
 </div>
 <div class="countDown" id="countdown" hidden></div>
 </div></section>
-<section class="sale preOnly" id="early"><div class="salePanel">
-<div class="saleArt"><img data-img="cover" alt="Nemikham Bemiram cover art" src="assets/cover.webp"></div>
-<div class="saleContent">
-<div class="eyebrow" data-i18n="edition">The single edition</div>
-<h2 data-i18n="earlyTitle">Listen Early</h2>
-<p class="lead" data-i18n="earlyLead">Get access to the complete song before its public release.</p>
-<div class="countDown earlyCountdown" id="earlyCountdown" aria-label="Countdown"></div>
-<a class="btn light" id="telegramPreorder" href="https://t.me/NemikhamBemiram_bot"><span data-i18n="earlyButton">Buy from Telegram</span></a><a class="telegramBotId" href="https://t.me/NemikhamBemiram_bot" target="_blank" rel="noopener noreferrer" dir="ltr">@NemikhamBemiram_bot</a>
+<section class="block streaming releasePanel" id="streaming" aria-labelledby="releaseListenTitle">
+<div class="releaseLayout">
+<div class="releasePlatforms">
+<div class="eyebrow" data-i18n="outNow">OUT NOW</div>
+<h2 id="releaseListenTitle" data-i18n="heroPrimaryPost">Listen Now</h2>
+<div class="releaseLinks">
+<a href="https://youtu.be/SwuY2PB7Af0?si=0c4Uqi9wo3gXY6ad" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/YouTube_2024.svg" alt="YouTube"></a>
+<a href="https://on.soundcloud.com/gfuq0uGDStWxKJUXGq" target="_blank" rel="noopener noreferrer"><img src="https://logo-index.com/wp-content/uploads/2026/05/soundcloud.svg" alt="SoundCloud"></a>
+<a href="https://open.spotify.com/track/6dkr7GwJCkaNUJMViBT22Q?si=249b6c05804f458b" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Spotify_2024_logo.svg" alt="Spotify"></a>
+<a href="https://nogolzakerian.bandcamp.com/track/nemikham-bemiram" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/Bandcamp-logotype-color.svg" alt="Bandcamp"></a>
 </div>
-</div></section>
-<section class="block streaming postOnly" id="streaming"><div class="eyebrow" data-i18n="outNow">OUT NOW</div>
-<h2 data-i18n="streamTitle">Listen Everywhere</h2>
-<p data-i18n="streamDesc" class="muted">Choose a platform to listen to Nemikham Bemiram. Links appear as soon as they are confirmed.</p>
-<div class="streamGrid" id="streamGrid"></div></section>
+</div>
+<div class="releaseCredits" lang="en" dir="ltr">
+<h3>Credits</h3>
+<ul>
+<li>Lyrics, Vocal, Ukulele, Composition &amp; Arrangement: Nogol Zakerian</li>
+<li>Bass: Navid Ghaleb</li>
+<li>Drums: Ashkan Katebi</li>
+<li>Flute: Niloofar Taefi</li>
+<li>Clarinet: Mehdi Moslehabadi</li>
+<li>Mixing &amp; Mastering: Kamal Yaghoubi</li>
+<li>Artwork: Bashir Amri</li>
+</ul>
+</div>
+</div>
+</section>
 <section class="block video postOnly" id="officialVideo"><div class="blockHeading"><h2 data-i18n="videoTitle">Official Music Video</h2></div>
 <div class="videoFrame" id="videoFrame"><p data-i18n="videoDesc">The official music video will appear here when it is released.</p></div>
 <p class="footnote" id="officialVideoNote"></p></section>
@@ -113,14 +137,6 @@
 <h3 data-i18n="songSubtitle">About the Release</h3>
 <p id="songDescription"></p>
 <table class="info">
-<tr>
-<td data-i18n="labelTitle">Title</td>
-<td data-i18n="songTitle">Nemikham Bemiram</td>
-</tr>
-<tr>
-<td data-i18n="labelArtist">Artist</td>
-<td data-i18n="artist">Nogol Zakerian</td>
-</tr>
 <tr>
 <td data-i18n="labelType">Release type</td>
 <td data-i18n="single">Single</td>
@@ -421,8 +437,8 @@ document.addEventListener('DOMContentLoaded', () => {
 <button id="previousPhoto" aria-label="Previous">←</button><button id="nextPhoto" aria-label="Next">→</button>
 </div>
 </div></dialog>
-<script src="release.js?v=20261217-2000-date"></script>
+<script src="release.js?v=official-release"></script>
 <script src="copy.js"></script>
-<script src="app.js?v=gallery-motion"></script>
+<script src="app.js?v=official-release"></script>
 </body>
 </html>

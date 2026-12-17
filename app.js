@@ -34,17 +34,17 @@ function updateModeText(){
  document.querySelector('#heroPrimary [data-i18n]').textContent=t(mode==='pre'?'heroPrimary':'heroPrimaryPost');
  document.querySelector('#heroSecondary [data-i18n]').textContent=t(mode==='pre'?'heroSecondary':'heroSecondaryPost');
  const primary=document.getElementById('heroPrimary'),secondary=document.getElementById('heroSecondary');
- primary.href=mode==='pre'?'#early':'#streaming';secondary.href=mode==='pre'?'#visuals':'#officialVideo';
+ primary.href='#streaming';secondary.href=mode==='pre'?'#visuals':'#officialVideo';
  document.getElementById('songDescription').textContent=t(mode==='pre'?'songDesc':'songDescPost');
  document.getElementById('songPrimaryText').textContent=t(mode==='pre'?'songButton':'songButtonPost');
  document.getElementById('songPrimary').href=mode==='pre'?'https://t.me/NemikhamBemiram_bot':'#streaming';
  document.getElementById('dateValue').textContent=SITE_CONFIG.releaseDate?new Date(SITE_CONFIG.releaseDate).toLocaleDateString(language==='fa'?'fa-IR':'en-GB',{year:'numeric',month:'long',day:'numeric'}):t('tba');
 
 
- drawStreamLinks();drawVideo();drawCountdown();
+ drawVideo();
  const post=mode==='post';
  const main=document.querySelector('main');
- const order=post?['streaming','officialVideo','release','visuals','beyond','gallery','about','music','tashang']:['early','release','visuals','gallery','about','music','tashang','support'];
+ const order=post?['streaming','officialVideo','release','visuals','beyond','gallery','about','music','tashang']:['streaming','release','visuals','gallery','about','music','tashang','support'];
  for(const id of order){
    main.append(document.getElementById(id));
    if(id==='about')main.append(document.querySelector('.quote'));
@@ -67,11 +67,6 @@ function updateModeText(){
  document.querySelector('#visuals .note').hidden=teasers.childElementCount>0;
 
 }
-function drawStreamLinks(){
- const container=document.getElementById('streamGrid');container.replaceChildren();
- const platforms=[['spotify','Spotify'],['apple','Apple Music'],['youtube','YouTube Music'],['soundcloud','SoundCloud'],['bandcamp','Bandcamp']];
- platforms.forEach(([key,name])=>{const url=SITE_CONFIG.streamLinks[key];if(!validUrl(url))return;let el=document.createElement(validUrl(url)?'a':'span');el.textContent=name+(validUrl(url)?' ↗':' · '+t('soon'));if(validUrl(url)){el.href=url;el.target='_blank';el.rel='noopener noreferrer'}else{el.className='unavailable';el.title=t('missingStream')}container.append(el)});
-}
 function makeVideoURL(url){if(!validUrl(url))return null;try{const u=new URL(url);if(u.hostname==='youtu.be'){const id=u.pathname.replace('/','');return /^[a-zA-Z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null}if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)){const id=u.searchParams.get('v')||(u.pathname.startsWith('/shorts/')?u.pathname.split('/')[2]:'');return /^[a-zA-Z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null}}catch(e){}return null}
 function drawVideo(){
  let frame=document.getElementById('videoFrame');frame.replaceChildren();const u=SITE_CONFIG.videoLinks.official,embed=makeVideoURL(u);
@@ -79,7 +74,6 @@ function drawVideo(){
  else{const p=document.createElement('p');p.textContent=t('videoDesc');p.style.padding='20px';frame.append(p)}
  for(const [id,key] of [['interviewLink','interview'],['reactionsLink','reactions']]){const a=document.getElementById(id);setLink(a,SITE_CONFIG.videoLinks[key]);a.textContent=validUrl(SITE_CONFIG.videoLinks[key])?'YouTube ↗':t('soon')}
 }
-function drawCountdown(){const el=document.getElementById('earlyCountdown');if(!el)return;const delta=Math.max(0,Date.parse(SITE_CONFIG.earlyCountdownEnd)-Date.now());if(!Number.isFinite(delta))return;const vals=[Math.floor(delta/86400000),Math.floor(delta/3600000)%24,Math.floor(delta/60000)%60,Math.floor(delta/1000)%60],labels=language==='fa'?['روز','ساعت','دقیقه','ثانیه']:['Days','Hours','Min','Sec'];el.replaceChildren();vals.forEach((n,i)=>{const box=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=String(n).padStart(2,'0');s.textContent=labels[i];box.append(b,s);el.append(box)})}
 function renderSharedLinks(){
  const lookup={support:SITE_CONFIG.supportUrl,...SITE_CONFIG.socials,tashangYoutube:SITE_CONFIG.tashangLinks.youtube,tashangSoundcloud:SITE_CONFIG.tashangLinks.soundcloud,tashangInstagram:SITE_CONFIG.tashangLinks.instagram};
  $$('[data-link]').forEach(el=>setLink(el,lookup[el.dataset.link]));
@@ -109,7 +103,7 @@ function init(){renderSharedLinks();applyLang(language);
  [document.getElementById('statementDialog'),document.getElementById('photoDialog')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
  document.getElementById('photoDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')navPhoto(-1);if(e.key==='ArrowRight')navPhoto(1)});
  const toggle=document.getElementById('menuToggle'),nav=document.getElementById('navigation');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});$$('#navigation a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
- setInterval(()=>{if(SITE_CONFIG.releaseMode==='auto'&&determineMode()!==mode)updateModeText();else if(mode==='pre')drawCountdown()},1000);
+ setInterval(()=>{if(SITE_CONFIG.releaseMode==='auto'&&determineMode()!==mode)updateModeText();},1000);
 }
 init();
 

@@ -1,5 +1,5 @@
 const SITE_CONFIG = {
-  "releaseMode": "pre",
+  "releaseMode": "post",
   "releaseDate": "2026-12-17T20:00:00+03:30",
   "previewControls": false,
   "telegramPreorderUrl": "https://t.me/NemikhamBemiram_bot",
@@ -21,11 +21,10 @@ const SITE_CONFIG = {
     "instagram": "https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTkyMDUzNDQ5Mzk2NzQ5?story_media_id=4002103863247036350_959727120&rpxt=MWZ3MzZuNHNkbjA5eQ=="
   },
   "streamLinks": {
-    "spotify": "",
-    "apple": "",
-    "youtube": "",
-    "soundcloud": "",
-    "bandcamp": ""
+    "youtube": "https://youtu.be/SwuY2PB7Af0?si=0c4Uqi9wo3gXY6ad",
+    "soundcloud": "https://on.soundcloud.com/gfuq0uGDStWxKJUXGq",
+    "spotify": "https://open.spotify.com/track/6dkr7GwJCkaNUJMViBT22Q?si=249b6c05804f458b",
+    "bandcamp": "https://nogolzakerian.bandcamp.com/track/nemikham-bemiram"
   },
   "videoLinks": {
     "official": "",
