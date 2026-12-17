@@ -27,7 +27,9 @@
 .releaseLinks a { display: grid; place-items: center; padding: 8px 10px; min-height: 46px; border-radius: 8px; background: #fff; color: #111; }
 .releaseLinks a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .releaseLinks img { display: block; width: min(100%, 104px); height: 25px; object-fit: contain; }
-.releaseCredits { text-align: left; }
+.releaseCredits { text-align: start; }
+.releaseCreditsFa, html[lang="fa"] .releaseCredits[lang="en"] { display: none; }
+html[lang="fa"] .releaseCreditsFa { display: block; }
 .releaseCredits ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
 @media (max-width: 700px) { .releaseLayout { grid-template-columns: minmax(0, 1fr); } }
 
@@ -130,6 +132,18 @@
 <li>Clarinet: Mehdi Moslehabadi</li>
 <li>Mixing &amp; Mastering: Kamal Yaghoubi</li>
 <li>Artwork: Bashir Amri</li>
+</ul>
+</div>
+<div class="releaseCredits releaseCreditsFa" lang="fa" dir="rtl">
+<h3>عوامل اثر</h3>
+<ul>
+<li>ترانه، آواز، یوکللی، آهنگسازی و تنظیم: نوگل ذاکریان</li>
+<li>بیس: نوید غالب</li>
+<li>درامز: اشکان کاتبی</li>
+<li>فلوت: نیلوفر طائفی</li>
+<li>کلارینت: مهدی مصلح‌آبادی</li>
+<li>میکس و مسترینگ: کمال یعقوبی</li>
+<li>طراحی جلد: بشیر امری</li>
 </ul>
 </div>
 </div>
