@@ -41,7 +41,7 @@ function updateModeText(){
  document.getElementById('dateValue').textContent=SITE_CONFIG.releaseDate?new Date(SITE_CONFIG.releaseDate).toLocaleDateString(language==='fa'?'fa-IR':'en-GB',{year:'numeric',month:'long',day:'numeric'}):t('tba');
 
 
- drawVideo();drawCountdown();
+ drawVideo();
  const post=mode==='post';
  const main=document.querySelector('main');
  const order=post?['early','streaming','officialVideo','release','visuals','beyond','gallery','about','music','tashang']:['early','streaming','release','visuals','gallery','about','music','tashang','support'];
@@ -67,7 +67,6 @@ function updateModeText(){
  document.querySelector('#visuals .note').hidden=teasers.childElementCount>0;
 
 }
-function drawCountdown(){const el=document.getElementById('earlyCountdown');if(!el)return;const delta=Math.max(0,Date.parse(SITE_CONFIG.earlyCountdownEnd)-Date.now());if(!Number.isFinite(delta))return;const vals=[Math.floor(delta/86400000),Math.floor(delta/3600000)%24,Math.floor(delta/60000)%60,Math.floor(delta/1000)%60],labels=language==='fa'?['روز','ساعت','دقیقه','ثانیه']:['Days','Hours','Min','Sec'];el.replaceChildren();vals.forEach((n,i)=>{const box=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=String(n).padStart(2,'0');s.textContent=labels[i];box.append(b,s);el.append(box)})}
 function makeVideoURL(url){if(!validUrl(url))return null;try{const u=new URL(url);if(u.hostname==='youtu.be'){const id=u.pathname.replace('/','');return /^[a-zA-Z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null}if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)){const id=u.searchParams.get('v')||(u.pathname.startsWith('/shorts/')?u.pathname.split('/')[2]:'');return /^[a-zA-Z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null}}catch(e){}return null}
 function drawVideo(){
  let frame=document.getElementById('videoFrame');frame.replaceChildren();const u=SITE_CONFIG.videoLinks.official,embed=makeVideoURL(u);
@@ -104,7 +103,7 @@ function init(){renderSharedLinks();applyLang(language);
  [document.getElementById('statementDialog'),document.getElementById('photoDialog')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
  document.getElementById('photoDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')navPhoto(-1);if(e.key==='ArrowRight')navPhoto(1)});
  const toggle=document.getElementById('menuToggle'),nav=document.getElementById('navigation');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});$$('#navigation a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
- setInterval(()=>{if(SITE_CONFIG.releaseMode==='auto'&&determineMode()!==mode)updateModeText();else drawCountdown()},1000);
+ setInterval(()=>{if(SITE_CONFIG.releaseMode==='auto'&&determineMode()!==mode)updateModeText();},1000);
 }
 init();
 
