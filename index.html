@@ -11,12 +11,10 @@
 <link rel="stylesheet" href="style.css">
 <style>
 #streaming.releasePanel {
-  --release-gutter: clamp(24px, 5vw, 64px);
   background: #193bb5;
   color: #fff;
   padding-block: clamp(32px, 6vw, 72px);
-  padding-left: max(var(--release-gutter), calc(env(safe-area-inset-left, 0px) + 16px));
-  padding-right: max(var(--release-gutter), calc(env(safe-area-inset-right, 0px) + 16px));
+  padding-inline: var(--pad);
 }
 .releaseLayout { display: grid; direction: ltr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 76px); align-items: center; }
 [dir="rtl"] .releasePlatforms { direction: rtl; }
@@ -114,10 +112,9 @@ html[lang="fa"] .releaseCreditsFa { display: block; }
 <div class="saleArt"><img data-img="cover" alt="Nemikham Bemiram cover art" src="assets/cover.webp"></div>
 <div class="saleContent">
 <div class="eyebrow" data-i18n="edition">The single edition</div>
-<h2 data-i18n="earlyTitle">Listen Early</h2>
-<p class="lead" data-i18n="earlyLead">Get access to the complete song before its public release.</p>
-<div class="countDown earlyCountdown" id="earlyCountdown" aria-label="Countdown"></div>
-<a class="btn light" id="telegramPreorder" href="https://t.me/NemikhamBemiram_bot"><span data-i18n="earlyButton">Buy from Telegram</span></a><a class="telegramBotId" href="https://t.me/NemikhamBemiram_bot" target="_blank" rel="noopener noreferrer" dir="ltr">@NemikhamBemiram_bot</a>
+<h2 data-i18n="earlyTitle">Support This Release</h2>
+<p class="lead" data-i18n="earlyLead">If you would like to support Nogol and this release, you can contribute any amount you wish through the Telegram bot.</p>
+<a class="btn light" id="telegramPreorder" href="https://t.me/NemikhamBemiram_bot"><span data-i18n="earlyButton">Support via Telegram</span></a><a class="telegramBotId" href="https://t.me/NemikhamBemiram_bot" target="_blank" rel="noopener noreferrer" dir="ltr">@NemikhamBemiram_bot</a>
 </div>
 </div></section>
 <section class="block streaming releasePanel" id="streaming" aria-labelledby="releaseListenTitle">
@@ -471,7 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 </div></dialog>
 <script src="release.js?v=official-release"></script>
-<script src="copy.js"></script>
-<script src="app.js?v=restore-telegram"></script>
+<script src="copy.js?v=support-release"></script>
+<script src="app.js?v=support-release"></script>
 </body>
 </html>
